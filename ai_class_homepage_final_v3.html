@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Class · AI 科技教育</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#fff;color:#1a1a1a;padding:0 2rem}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;border-bottom:.5px solid rgba(0,0,0,0.1)}
+.nav-logo{font-size:15px;font-weight:500}
+.nav-logo span{color:#534AB7}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap}
+.nav-link{font-size:12px;color:#666;padding:5px 10px;border-radius:99px;cursor:pointer;transition:background .15s;text-decoration:none}
+.nav-link:hover{background:#f5f5f5;color:#1a1a1a}
+.hero{background:#3C3489;border-radius:16px;padding:3.5rem 2.5rem;margin:1.5rem 0}
+.hero-eyebrow{font-size:11px;font-weight:500;letter-spacing:.12em;color:rgba(255,255,255,0.55);text-transform:uppercase;margin-bottom:1rem}
+.hero-title{font-size:42px;font-weight:500;color:#fff;line-height:1.15;margin-bottom:1.25rem}
+.hero-desc{font-size:14px;color:rgba(255,255,255,0.75);line-height:1.85;max-width:560px}
+.module-nav{display:flex;gap:8px;padding:1.25rem 0;border-bottom:.5px solid rgba(0,0,0,0.1);flex-wrap:wrap}
+.mpill{padding:6px 16px;border-radius:99px;font-size:12px;font-weight:500;cursor:pointer;border:.5px solid rgba(0,0,0,0.2);background:#fff;color:#666}
+.mpill.act-blue{background:#E6F1FB;color:#0C447C;border-color:#B5D4F4}
+.mpill.act-teal{background:#E1F5EE;color:#085041;border-color:#9FE1CB}
+.mpill.act-purple{background:#EEEDFE;color:#3C3489;border-color:#CECBF6}
+.mpill.act-amber{background:#FAEEDA;color:#633806;border-color:#FAC775}
+.section{padding:3rem 0;border-bottom:.5px solid rgba(0,0,0,0.08)}
+.section:last-of-type{border-bottom:none}
+.eyebrow{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.5rem}
+.e-blue{color:#185FA5}.e-purple{color:#534AB7}.e-amber{color:#854F0B}
+.section-title{font-size:26px;font-weight:500;color:#1a1a1a;margin-bottom:.5rem;line-height:1.25}
+.section-desc{font-size:13px;color:#666;line-height:1.75;margin-bottom:1.5rem;max-width:580px}
+
+/* Overview */
+.ov-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.ov-card{border-radius:16px;overflow:hidden;border:.5px solid rgba(0,0,0,0.1);display:flex;flex-direction:column}
+.ov-header{padding:20px 16px 16px}
+.ov-num{font-size:11px;font-weight:500;margin-bottom:8px;opacity:.65}
+.ov-module{font-size:15px;font-weight:500;line-height:1.3;margin-bottom:14px;color:#fff}
+.ov-keyword{display:inline-block;font-size:11px;font-weight:500;padding:4px 14px;border-radius:99px}
+.ov-body{background:#fff;padding:16px;flex:1;display:flex;flex-direction:column;gap:12px}
+.ov-course{font-size:13px;font-weight:500;color:#1a1a1a;line-height:1.4}
+.ov-meta{font-size:11px;color:#999;margin-top:4px}
+.ov-divider{border:none;border-top:.5px solid rgba(0,0,0,0.08)}
+.ov-cl{font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.ov-items{display:flex;flex-direction:column;gap:7px}
+.ov-ci{display:flex;gap:7px;align-items:flex-start}
+.ov-dot{width:3px;height:3px;border-radius:50%;flex-shrink:0;margin-top:5px}
+.ov-ct{font-size:11px;color:#666;line-height:1.6}
+.ov-ct strong{font-weight:500;color:#1a1a1a}
+.ov-footer{padding:12px 16px;border-top:.5px solid rgba(0,0,0,0.08);background:#fff}
+.jump-btn{width:100%;padding:7px;border-radius:99px;font-size:11px;font-weight:500;cursor:pointer;border:.5px solid rgba(0,0,0,0.2);background:transparent;color:#666;transition:background .15s}
+.jump-btn:hover{background:#f5f5f5}
+.h1{background:#3C3489}.h2{background:#854F0B}.h3{background:#534AB7}.h4{background:#185FA5}
+.hn1{color:#CECBF6}.hn2{color:#FAC775}.hn3{color:#AFA9EC}.hn4{color:#B5D4F4}
+.kw1{background:#EEEDFE;color:#3C3489}.kw2{background:#FAEEDA;color:#854F0B}
+.kw3{background:#EEEDFE;color:#534AB7}.kw4{background:#E6F1FB;color:#185FA5}
+.ocl1{color:#534AB7}.ocl2{color:#854F0B}.ocl3{color:#534AB7}.ocl4{color:#185FA5}
+.od1{background:#534AB7}.od2{background:#EF9F27}.od3{background:#534AB7}.od4{background:#378ADD}
+
+/* Tech */
+.tech-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:start}
+.tech-main{background:#f7f7f5;border-radius:14px;padding:20px}
+.tech-tag{display:inline-block;background:#E6F1FB;color:#0C447C;font-size:10px;font-weight:500;padding:3px 10px;border-radius:99px;margin-bottom:12px}
+.tech-name{font-size:15px;font-weight:500;color:#1a1a1a;line-height:1.4;margin-bottom:4px}
+.tech-meta{font-size:11px;color:#999;margin-bottom:14px}
+.tdivider{border:none;border-top:.5px solid rgba(0,0,0,0.08);margin:12px 0}
+.tlabel{font-size:10px;font-weight:500;color:#185FA5;display:flex;align-items:center;gap:4px;margin-bottom:8px}
+.tbdot{width:5px;height:5px;border-radius:50%;background:#378ADD}
+.titem{display:flex;gap:6px;align-items:flex-start;margin-bottom:6px}
+.tb{width:3px;height:3px;border-radius:50%;background:#999;flex-shrink:0;margin-top:5px}
+.tt{font-size:12px;color:#666;line-height:1.6}
+.tech-right{display:flex;flex-direction:column;gap:10px}
+.tfeat{background:#fff;border:.5px solid rgba(0,0,0,0.1);border-radius:12px;padding:14px}
+.tf-title{font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:4px}
+.tf-desc{font-size:11px;color:#666;line-height:1.6}
+
+/* Science */
+.sci-layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;align-items:start}
+.sci-left{background:#f7f7f5;border-radius:14px;padding:16px}
+.sci-tag{display:inline-block;background:#FAEEDA;color:#854F0B;font-size:10px;font-weight:500;padding:3px 10px;border-radius:99px;margin-bottom:12px}
+.sci-name{font-size:14px;font-weight:500;color:#1a1a1a;margin-bottom:4px;line-height:1.4}
+.sci-meta{font-size:11px;color:#999;margin-bottom:12px}
+.sdivider{border:none;border-top:.5px solid rgba(0,0,0,0.08);margin:10px 0}
+.sol{font-size:10px;font-weight:500;color:#854F0B;display:flex;align-items:center;gap:4px;margin-bottom:8px}
+.odot{width:5px;height:5px;border-radius:50%;background:#EF9F27}
+.soi{display:flex;gap:6px;align-items:flex-start;margin-bottom:6px}
+.sob{width:3px;height:3px;border-radius:50%;background:#999;flex-shrink:0;margin-top:5px}
+.sot{font-size:11px;color:#666;line-height:1.55}
+.mainline{background:#FAEEDA;border:.5px solid #FAC775;border-radius:12px;padding:14px;margin-bottom:14px}
+.ml-label{font-size:9px;font-weight:500;color:#854F0B;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px}
+.ml-title{font-size:14px;font-weight:500;color:#633806;margin-bottom:6px}
+.ml-desc{font-size:11px;color:#854F0B;line-height:1.65;margin-bottom:6px}
+.ml-slogan{font-size:12px;color:#854F0B}
+.exp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.exp-card{background:#fff;border:.5px solid rgba(0,0,0,0.1);border-radius:10px;padding:12px}
+.exp-num{font-size:9px;color:#999;margin-bottom:4px;font-weight:500}
+.exp-name{font-size:12px;font-weight:500;color:#1a1a1a;margin-bottom:3px;line-height:1.35}
+.exp-desc{font-size:10px;color:#666;line-height:1.5}
+.bottom-btn-row{display:flex;justify-content:center;margin-top:16px}
+.see-btn{padding:8px 24px;border-radius:99px;border:.5px solid #EF9F27;background:transparent;color:#854F0B;font-size:12px;font-weight:500;cursor:pointer}
+.see-btn:hover{background:#FAEEDA}
+
+/* Art */
+.art-directions{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:1.5rem}
+.art-dir{font-size:12px;color:#666;padding:5px 14px;border-radius:99px;border:.5px solid rgba(0,0,0,0.15);background:#fff}
+.art-text-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.art-func-block{padding:16px;border-radius:12px;background:#f7f7f5;border:.5px solid rgba(0,0,0,0.08)}
+.art-func-title{font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:6px}
+.art-func-desc{font-size:12px;color:#666;line-height:1.7}
+
+/* Personal learning */
+.stats-row{display:flex;gap:10px;margin-bottom:1.5rem;flex-wrap:wrap}
+.stat{background:#f7f7f5;border-radius:8px;padding:.65rem 1rem}
+.stat-num{font-size:17px;font-weight:500;color:#1a1a1a}
+.stat-label{font-size:11px;color:#666;margin-top:2px}
+.filter-row{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:1.5rem}
+.pill{display:inline-flex;align-items:center;padding:4px 13px;border-radius:99px;font-size:12px;cursor:pointer;border:.5px solid rgba(0,0,0,0.2);background:#fff;color:#666;transition:all .15s}
+.pill.active{background:#185FA5;border-color:#185FA5;color:#fff}
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.ccard{background:#fff;border:.5px solid rgba(0,0,0,0.1);border-radius:14px;overflow:hidden;cursor:pointer}
+.ccard-top{padding:12px 12px 8px}
+.ccard-badge{display:inline-flex;align-items:center;gap:4px;font-size:10px;font-weight:500;margin-bottom:8px}
+.ccard-title{font-size:12px;font-weight:500;color:#1a1a1a;line-height:1.45}
+.ccard-img{width:100%;height:90px;display:flex;align-items:center;justify-content:center;font-size:36px}
+.ccard-foot{padding:8px 12px;border-top:.5px solid rgba(0,0,0,0.08);display:flex;justify-content:space-between;align-items:center}
+.ccard-level{font-size:10px;color:#999}
+.bdot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.bd-blue{background:#185FA5}.bd-green{background:#3B6D11}.bd-amber{background:#854F0B}.bd-purple{background:#534AB7}.bd-teal{background:#0F6E56}.bd-coral{background:#993C1D}
+.bt-blue{color:#185FA5}.bt-green{color:#3B6D11}.bt-amber{color:#854F0B}.bt-purple{color:#534AB7}.bt-teal{color:#0F6E56}.bt-coral{color:#993C1D}
+.cimg-blue{background:#E6F1FB}.cimg-green{background:#EAF3DE}.cimg-amber{background:#FAEEDA}.cimg-purple{background:#EEEDFE}.cimg-teal{background:#E1F5EE}.cimg-coral{background:#FAECE7}
+
+.footer{padding:2rem 0;border-top:.5px solid rgba(0,0,0,0.08);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.footer-left{font-size:12px;color:#999}
+.footer-logo{font-size:13px;font-weight:500;color:#666}
+.footer-logo span{color:#534AB7}
+</style>
+</head>
+<body>
+
+<div class="nav">
+  <div class="nav-logo">AI <span>Class</span></div>
+  <div class="nav-links">
+    <a class="nav-link" href="#s1">AI 技术基础</a>
+    <a class="nav-link" href="#s2">AI 科技教育</a>
+    <a class="nav-link" href="#s3">AI 艺术鉴赏</a>
+    <a class="nav-link" href="#s4">AI 个性学习</a>
+  </div>
+</div>
+
+<div class="hero">
+  <div class="hero-eyebrow">AI CLASS · 面向中学教师</div>
+  <div class="hero-title">AI 科技教育</div>
+  <div class="hero-desc">AI Class 帮助中学教师把 AI 带进课堂，涵盖 AI 技术基础、AI 科技教育、AI 艺术鉴赏与 AI 个性学习四大板块，以系统化课程设计支持差异化教学落地，覆盖从工具认知到创作产出的完整教育路径。</div>
+</div>
+
+<div class="module-nav">
+  <span class="mpill act-blue">AI 技术基础</span>
+  <span class="mpill act-teal">AI 科技教育</span>
+  <span class="mpill act-purple">AI 艺术鉴赏</span>
+  <span class="mpill act-amber">AI 个性学习</span>
+</div>
+
+<!-- 课程总览 -->
+<div class="section">
+  <div class="eyebrow e-purple">课程内容总览</div>
+  <div class="section-title">四大板块 · 递进式 AI 教育体系</div>
+  <div class="section-desc">从工具认知到创作产出，从经典鉴赏到个性化学习，四个板块形成完整闭环。</div>
+  <div class="ov-grid">
+    <div class="ov-card">
+      <div class="ov-header h1"><div class="ov-num hn1">01</div><div class="ov-module">AI 技术基础</div><span class="ov-keyword kw1">零代码编程</span></div>
+      <div class="ov-body">
+        <div><div class="ov-course">「零代码编程课：像学语文一样学 AI」</div><div class="ov-meta">3 课时 · 500 人 · 线上 / AI 互动</div></div>
+        <div class="ov-divider"></div>
+        <div><div class="ov-cl ocl1">教学内容</div><div class="ov-items">
+          <div class="ov-ci"><div class="ov-dot od1"></div><div class="ov-ct">以零代码工具为载体，类比语文学习逻辑完成编程思维训练</div></div>
+          <div class="ov-ci"><div class="ov-dot od1"></div><div class="ov-ct">结合 AI 互动教学，熟练使用零代码 AI 编程工具</div></div>
+          <div class="ov-ci"><div class="ov-dot od1"></div><div class="ov-ct">了解 Python 编程语言的语法</div></div>
+        </div></div>
+      </div>
+      <div class="ov-footer"><button class="jump-btn" onclick="document.getElementById('s1').scrollIntoView({behavior:'smooth'})">查看课程详情 →</button></div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-header h2"><div class="ov-num hn2">02</div><div class="ov-module">AI 科技教育</div><span class="ov-keyword kw2">智能科学实验</span></div>
+      <div class="ov-body">
+        <div><div class="ov-course">「机器人科学实验探索」</div><div class="ov-meta">2 课时 · 100 人 · 线下</div></div>
+        <div class="ov-divider"></div>
+        <div><div class="ov-cl ocl2">教学内容</div><div class="ov-items">
+          <div class="ov-ci"><div class="ov-dot od2"></div><div class="ov-ct">使用机器人完成 5 个创新性化学实验 / 2 个生物实验</div></div>
+          <div class="ov-ci"><div class="ov-dot od2"></div><div class="ov-ct">完成本地花卉香氛产品 1 件</div></div>
+          <div class="ov-ci"><div class="ov-dot od2"></div><div class="ov-ct">申请专利 1 项（发明 / 外观设计）</div></div>
+        </div></div>
+      </div>
+      <div class="ov-footer"><button class="jump-btn" onclick="document.getElementById('s2').scrollIntoView({behavior:'smooth'})">查看课程详情 →</button></div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-header h3"><div class="ov-num hn3">03</div><div class="ov-module">AI 艺术鉴赏</div><span class="ov-keyword kw3">读懂经典</span></div>
+      <div class="ov-body">
+        <div><div class="ov-course">「以 AI 为伴，读懂人类文明之美」</div><div class="ov-meta">3 课时 · 500 人 · 线上 / AI 互动</div></div>
+        <div class="ov-divider"></div>
+        <div><div class="ov-cl ocl3">教学内容</div><div class="ov-items">
+          <div class="ov-ci"><div class="ov-dot od3"></div><div class="ov-ct">鉴赏经典文学、西方艺术史、中国传统艺术、音乐鉴赏、电影与视觉艺术五大方向</div></div>
+          <div class="ov-ci"><div class="ov-dot od3"></div><div class="ov-ct"><strong>辅助理解</strong>：AI 导读，层层解读作品</div></div>
+          <div class="ov-ci"><div class="ov-dot od3"></div><div class="ov-ct"><strong>AI 提问</strong>：带着问题看作品，AI 陪你追问到底</div></div>
+          <div class="ov-ci"><div class="ov-dot od3"></div><div class="ov-ct"><strong>AI 创作</strong>：仿写、续写、改编——让经典成为你的素材</div></div>
+        </div></div>
+      </div>
+      <div class="ov-footer"><button class="jump-btn" onclick="document.getElementById('s3').scrollIntoView({behavior:'smooth'})">查看课程详情 →</button></div>
+    </div>
+    <div class="ov-card">
+      <div class="ov-header h4"><div class="ov-num hn4">04</div><div class="ov-module">AI 个性学习</div><span class="ov-keyword kw4">专属课本</span></div>
+      <div class="ov-body">
+        <div><div class="ov-course">「找到最适合你的学习路径」</div><div class="ov-meta">自主探索 · 全学段 · 线上</div></div>
+        <div class="ov-divider"></div>
+        <div><div class="ov-cl ocl4">教学内容</div><div class="ov-items">
+          <div class="ov-ci"><div class="ov-dot od4"></div><div class="ov-ct">覆盖中学至大学全学科</div></div>
+          <div class="ov-ci"><div class="ov-dot od4"></div><div class="ov-ct">以兴趣为导向，为每位学生生成定制课程材料</div></div>
+          <div class="ov-ci"><div class="ov-dot od4"></div><div class="ov-ct">教师一键部署，学生按需探索，让差异化教学真正落地</div></div>
+        </div></div>
+      </div>
+      <div class="ov-footer"><button class="jump-btn" onclick="document.getElementById('s4').scrollIntoView({behavior:'smooth'})">查看课程详情 →</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- AI 技术基础 -->
+<div class="section" id="s1">
+  <div class="eyebrow e-blue">AI 技术基础</div>
+  <div class="section-title">零代码编程课：像学语文一样学 AI</div>
+  <div class="section-desc">类比「识字—组词—造句—写作」的编程思维训练，零起点入门，线上 AI 互动教学。</div>
+  <div class="tech-layout">
+    <div class="tech-main">
+      <div class="tech-tag">AI 技术基础</div>
+      <div class="tech-name">「零代码编程课：像学语文一样学 AI」</div>
+      <div class="tech-meta">3 课时 · 500 人 · 线上 / AI 互动</div>
+      <div class="tdivider"></div>
+      <div class="tlabel"><span class="tbdot"></span>教学成果</div>
+      <div class="titem"><div class="tb"></div><div class="tt">熟练使用零代码 AI 编程工具</div></div>
+      <div class="titem"><div class="tb"></div><div class="tt">了解 Python 编程语言的语法</div></div>
+      <div class="tdivider"></div>
+      <div class="tlabel"><span class="tbdot"></span>课程特色</div>
+      <div class="titem"><div class="tb"></div><div class="tt">原创 AI 编程软件，交互式教学与练习</div></div>
+      <div class="titem"><div class="tb"></div><div class="tt">符合中小学生思维习惯的 AI 教学过程</div></div>
+      <div class="titem"><div class="tb"></div><div class="tt">易于教师线上线下测评和辅导</div></div>
+      <div class="titem"><div class="tb"></div><div class="tt">融合大语言模型、智能体等多种应用</div></div>
+    </div>
+    <div class="tech-right">
+      <div class="tfeat"><div class="tf-title">零代码入门</div><div class="tf-desc">无需编程基础，用自然语言指令完成 AI 编程任务，像学语文一样建立编程直觉。</div></div>
+      <div class="tfeat"><div class="tf-title">AI 互动教学</div><div class="tf-desc">AI 实时反馈学习进度，自动生成练习题与提示，让每位学生按自己节奏前进。</div></div>
+      <div class="tfeat"><div class="tf-title">衔接后续模块</div><div class="tf-desc">完成本模块后可无缝衔接 AI 应用实践，进入 OpenClaw 智能体搭建流程。</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- AI 科技教育 -->
+<div class="section" id="s2">
+  <div class="eyebrow e-amber">AI 科技教育</div>
+  <div class="section-title">机器人科学实验</div>
+  <div class="section-desc">以 AI 新材料设计为实验主线，机器人实操与跨学科成果并重，线下实验室真实体验。</div>
+  <div class="sci-layout">
+    <div class="sci-left">
+      <div class="sci-tag">智能科学实验</div>
+      <div class="sci-name">「机器人科学实验探索」</div>
+      <div class="sci-meta">2 课时 · 100 人 · 线下</div>
+      <div class="sdivider"></div>
+      <div class="sol"><span class="odot"></span>教学成果</div>
+      <div class="soi"><div class="sob"></div><div class="sot">使用机器人完成 5 个创新性化学实验 / 2 个生物实验</div></div>
+      <div class="soi"><div class="sob"></div><div class="sot">完成本地花卉香氛产品 1 件</div></div>
+      <div class="soi"><div class="sob"></div><div class="sot">申请专利 1 项（发明 / 外观设计）</div></div>
+    </div>
+    <div>
+      <div class="mainline">
+        <div class="ml-label">课程主线</div>
+        <div class="ml-title">我的第一个 AI 化学家</div>
+        <div class="ml-desc">机器人完成下述实验，AI 辅助文献检索与实验设计，最后在教师引导下产出探究报告。</div>
+        <div class="ml-slogan">不做 AI 时代最后一个用手做实验的人类</div>
+      </div>
+      <div style="font-size:10px;font-weight:500;color:#999;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px">子实验项目</div>
+      <div class="exp-grid">
+        <div class="exp-card"><div class="exp-num">实验 1</div><div class="exp-name">阿司匹林合成</div><div class="exp-desc">经典药物合成，理解有机反应与绿色化学</div></div>
+        <div class="exp-card"><div class="exp-num">实验 2</div><div class="exp-name">荧光量子点合成</div><div class="exp-desc">纳米荧光材料与光谱现象，衔接物理与化学</div></div>
+        <div class="exp-card"><div class="exp-num">实验 3</div><div class="exp-name">石墨烯合成</div><div class="exp-desc">诺奖材料，探索层状结构与导电应用</div></div>
+        <div class="exp-card"><div class="exp-num">实验 4</div><div class="exp-name">多肽合成</div><div class="exp-desc">生物大分子与序列设计，走进生命科学</div></div>
+        <div class="exp-card"><div class="exp-num">实验 5</div><div class="exp-name">调香实验</div><div class="exp-desc">分子嗅觉与配方优化，AI 辅助创意调配</div></div>
+        <div class="exp-card"><div class="exp-num">实验 6</div><div class="exp-name">纳米探针合成</div><div class="exp-desc">传感与检测应用，体验「设计—验证」思维</div></div>
+        <div class="exp-card"><div class="exp-num">实验 7</div><div class="exp-name">磁性机器人</div><div class="exp-desc">材料磁性与执行机构，对接机器人动手环节</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="bottom-btn-row">
+    <button class="see-btn" onclick="document.getElementById('sci-modal').style.display='flex'">查看实验现场 →</button>
+  </div>
+  <div id="sci-modal" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:100;align-items:center;justify-content:center;padding:20px">
+    <div style="background:#fff;border-radius:16px;width:100%;max-width:480px;overflow:hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:16px 18px 12px">
+        <div><div style="font-size:14px;font-weight:500">实验现场</div><div style="font-size:11px;color:#999;margin-top:2px">机器人科学实验探索 · 线下实验室</div></div>
+        <span style="font-size:15px;cursor:pointer;color:#999;padding:3px 7px" onclick="document.getElementById('sci-modal').style.display='none'">✕</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:7px;padding:0 18px 14px">
+        <div style="height:100px;border-radius:10px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;font-size:12px;color:#999">照片 1</div>
+        <div style="height:100px;border-radius:10px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;font-size:12px;color:#999">照片 2</div>
+        <div style="height:100px;border-radius:10px;background:#f5f5f5;display:flex;align-items:center;justify-content:center;font-size:12px;color:#999">照片 3</div>
+      </div>
+      <div style="background:#f7f7f5;padding:14px 18px 16px;border-top:.5px solid rgba(0,0,0,0.08)">
+        <div style="font-size:10px;font-weight:500;color:#854F0B;display:flex;align-items:center;gap:4px;margin-bottom:8px"><span style="width:5px;height:5px;border-radius:50%;background:#EF9F27;display:inline-block"></span>教学成果</div>
+        <div style="display:flex;gap:7px;margin-bottom:6px"><div style="width:3px;height:3px;border-radius:50%;background:#EF9F27;flex-shrink:0;margin-top:5px"></div><div style="font-size:12px;color:#666">使用机器人完成 5 个创新性化学实验 / 2 个生物实验</div></div>
+        <div style="display:flex;gap:7px;margin-bottom:6px"><div style="width:3px;height:3px;border-radius:50%;background:#EF9F27;flex-shrink:0;margin-top:5px"></div><div style="font-size:12px;color:#666">完成本地花卉香氛产品 1 件</div></div>
+        <div style="display:flex;gap:7px"><div style="width:3px;height:3px;border-radius:50%;background:#EF9F27;flex-shrink:0;margin-top:5px"></div><div style="font-size:12px;color:#666">申请专利 1 项（发明 / 外观设计）</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AI 艺术鉴赏 -->
+<div class="section" id="s3">
+  <div class="eyebrow e-purple">AI 艺术鉴赏</div>
+  <div class="section-title">以 AI 为伴，读懂人类文明之美</div>
+  <div class="section-desc">五大方向全面覆盖，AI 辅助理解、提问与创作，看见作品背后的世界。</div>
+  <div class="art-directions">
+    <span class="art-dir">经典文学</span>
+    <span class="art-dir">西方艺术史</span>
+    <span class="art-dir">中国传统艺术</span>
+    <span class="art-dir">音乐鉴赏</span>
+    <span class="art-dir">电影与视觉艺术</span>
+  </div>
+  <div class="art-text-grid">
+    <div class="art-func-block">
+      <div class="art-func-title">辅助理解</div>
+      <div class="art-func-desc">AI 导读，层层解读作品的背景、意象与结构，让难懂的经典变得可触可感。</div>
+    </div>
+    <div class="art-func-block">
+      <div class="art-func-title">AI 提问</div>
+      <div class="art-func-desc">带着问题看作品，AI 陪你追问到底，对话式深入每一个细节与疑惑。</div>
+    </div>
+    <div class="art-func-block">
+      <div class="art-func-title">AI 创作</div>
+      <div class="art-func-desc">仿写、续写、改编——让经典成为你的素材，用 AI 写出自己的回应。</div>
+    </div>
+  </div>
+</div>
+
+<!-- AI 个性学习 -->
+<div class="section" id="s4">
+  <div class="eyebrow e-blue">AI 个性学习</div>
+  <div class="section-title">找到最适合你的学习路径</div>
+  <div class="section-desc">为每位学生生成个性化学习路径与定制课程材料，覆盖中学至大学全学科。教师可一键部署，学生按需探索，让差异化教学真正落地。</div>
+  <div class="stats-row">
+    <div class="stat"><div class="stat-num">12+</div><div class="stat-label">覆盖学科</div></div>
+    <div class="stat"><div class="stat-num">初中→大学</div><div class="stat-label">全学段覆盖</div></div>
+    <div class="stat"><div class="stat-num">AI 生成</div><div class="stat-label">个性化路径</div></div>
+    <div class="stat"><div class="stat-num">一键部署</div><div class="stat-label">教师工具</div></div>
+  </div>
+  <div class="filter-row" id="filters">
+    <span class="pill active" data-cat="all">全部</span>
+    <span class="pill" data-cat="math">数学</span>
+    <span class="pill" data-cat="science">自然科学</span>
+    <span class="pill" data-cat="cs">计算机</span>
+    <span class="pill" data-cat="lang">语文与文学</span>
+    <span class="pill" data-cat="art">艺术与美学</span>
+    <span class="pill" data-cat="social">社会与历史</span>
+  </div>
+  <div class="cards-grid" id="course-cards"></div>
+</div>
+
+<div class="footer">
+  <div class="footer-left">© 2025 香港中文大学 · AI Class · 面向中学教师的 AI 科技教育课程</div>
+  <div class="footer-logo">AI <span>Class</span></div>
+</div>
+
+<script>
+const courses=[
+  {cat:"math",badge:"数学",bc:"blue",bg:"cimg-blue",title:"从代数到微积分：高中数学贯通路径",level:"高中"},
+  {cat:"science",badge:"物理",bc:"teal",bg:"cimg-teal",title:"力学与电磁学核心概念精讲",level:"高中/大学"},
+  {cat:"science",badge:"化学",bc:"green",bg:"cimg-green",title:"有机化学反应机理与实验设计",level:"高中"},
+  {cat:"cs",badge:"计算机",bc:"purple",bg:"cimg-purple",title:"零基础 AI 编程：从逻辑到代码",level:"初中/高中"},
+  {cat:"lang",badge:"语文",bc:"coral",bg:"cimg-coral",title:"古典文学精读与现代写作训练",level:"初中"},
+  {cat:"art",badge:"艺术鉴赏",bc:"amber",bg:"cimg-amber",title:"AI 辅助艺术史：从文艺复兴到当代",level:"高中/大学"},
+  {cat:"social",badge:"历史",bc:"coral",bg:"cimg-coral",title:"世界近现代史关键转折点探究",level:"高中"},
+  {cat:"science",badge:"生物",bc:"green",bg:"cimg-green",title:"细胞生物学与遗传学入门",level:"高中/大学"},
+];
+function renderCourses(cat){
+  const g=document.getElementById('course-cards');
+  const list=cat==='all'?courses:courses.filter(c=>c.cat===cat);
+  g.innerHTML=list.map(c=>`
+    <div class="ccard">
+      <div class="ccard-top">
+        <div class="ccard-badge bt-${c.bc}"><span class="bdot bd-${c.bc}"></span>${c.badge}</div>
+        <div class="ccard-title">${c.title}</div>
+      </div>
+      <div class="ccard-img ${c.bg}" style="font-size:36px">📚</div>
+      <div class="ccard-foot"><span class="ccard-level">${c.level}</span><span style="font-size:10px;color:#999">→</span></div>
+    </div>`).join('');
+}
+renderCourses('all');
+document.getElementById('filters').addEventListener('click',function(e){
+  const p=e.target.closest('.pill');
+  if(!p)return;
+  document.querySelectorAll('.pill').forEach(x=>x.classList.remove('active'));
+  p.classList.add('active');
+  renderCourses(p.dataset.cat);
+});
+document.getElementById('sci-modal').addEventListener('click',function(e){
+  if(e.target===this)this.style.display='none';
+});
+</script>
+</body>
+</html>

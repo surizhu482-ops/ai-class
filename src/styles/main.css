@@ -1,0 +1,6 @@
+/* 字体 —— 统一 sans-serif：Inter（拉丁）+ Noto Sans SC（中文） */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap');
+
+@import './tokens.css';
+@import './base.css';
+@import './components.css';

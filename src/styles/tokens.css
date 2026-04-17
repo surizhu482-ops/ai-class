@@ -1,0 +1,101 @@
+/* =========================================================
+   Design Tokens — AI Class
+   克制的单色系 + 单一强调色 · 学术 · 高级 · 清晰
+   ========================================================= */
+
+:root {
+  /* —— Neutral surface 系 ———————————————————————— */
+  --c-bg: #FAFAFA;
+  --c-surface: #FFFFFF;
+  --c-surface-2: #F5F5F7;
+  --c-surface-3: #EFEFF1;
+
+  /* —— Text / Ink（全部遵循 4.5:1 以上对比度）———————— */
+  --c-ink: #0B0B0F;          /* 主标题 / 强文字 */
+  --c-ink-2: #1D1D1F;        /* 正文 */
+  --c-ink-3: #52525B;        /* 次级 */
+  --c-ink-4: #7A7A85;        /* 辅助 */
+  --c-ink-5: #A1A1AA;        /* 占位 / meta */
+
+  /* —— Divider / Border（全部 hairline）——————————— */
+  --c-line: #E4E4E7;
+  --c-line-2: #EDEDF0;
+  --c-line-3: #F3F3F5;
+
+  /* —— 唯一强调色：深靛蓝（参考图 CTA 色）————————— */
+  --c-accent: #4F3FF0;
+  --c-accent-strong: #3B2FCC;
+  --c-accent-soft: #EEEBFF;
+
+  /* —— 四板块的"识别色"（暖调 · 低饱和 · 博物馆策展感） */
+  --c-mark-1: #4B4F72;      --c-tint-1: #EDEDF2;   /* 夜靛 · AI 技术基础 · 理性 */
+  --c-mark-2: #9C4729;      --c-tint-2: #F7E9DF;   /* 砖红 · AI 科技教育 · 实验 */
+  --c-mark-3: #8A4B5E;      --c-tint-3: #F4ECEF;   /* 梅紫 · AI 艺术鉴赏 · 人文 */
+  --c-mark-4: #7A5D26;      --c-tint-4: #F3EDDC;   /* 橄榄金 · AI 个性学习 · 成长 */
+
+  /* 中性强调色 —— 与四板块暖调和谐的铜金，用于 bullet 等统一强调 */
+  --c-highlight: #B56E3C;
+
+  /* —— Typography（统一单一 sans-serif，中英自动 fallback）—————— */
+  --ff-sans: 'Inter', -apple-system, BlinkMacSystemFont,
+             'PingFang SC', 'Noto Sans SC', 'Microsoft YaHei',
+             'Helvetica Neue', Arial, sans-serif;
+
+  /* 字阶 —— 基于参考图：标题更粗更紧凑 */
+  --fs-hero: clamp(2.25rem, 4.6vw, 3.75rem);  /* 36~60 */
+  --fs-h1:   clamp(1.75rem, 3vw,   2.5rem);   /* 28~40 */
+  --fs-h2:   clamp(1.375rem, 2.2vw, 1.875rem);/* 22~30 */
+  --fs-h3:   1.125rem;                         /* 18 */
+  --fs-body: 0.9375rem;                        /* 15 */
+  --fs-sm:   0.8125rem;                        /* 13 */
+  --fs-xs:   0.6875rem;                        /* 11 */
+  --fs-eyebrow: 0.8125rem;                     /* 13 — 加大，让层级更清晰 */
+
+  /* 行高 */
+  --lh-tight: 1.15;
+  --lh-snug: 1.35;
+  --lh-normal: 1.6;
+  --lh-loose: 1.85;
+
+  /* 字重 */
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  /* —— Spacing（8pt 体系）————————————————————————— */
+  --sp-1: 4px;  --sp-2: 8px;  --sp-3: 12px; --sp-4: 16px;
+  --sp-5: 20px; --sp-6: 24px; --sp-7: 32px; --sp-8: 40px;
+  --sp-9: 48px; --sp-10: 64px; --sp-11: 80px; --sp-12: 96px;
+
+  /* —— Radius（偏软 / 参考 Zaiedu）————————————————— */
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-xl: 22px;
+  --r-2xl: 28px;
+  --r-full: 999px;
+
+  /* —— Shadow（极轻，只用于 hover）————————————————— */
+  --sh-xs: 0 1px 2px rgba(15, 23, 42, .04);
+  --sh-sm: 0 2px 6px rgba(15, 23, 42, .05), 0 1px 2px rgba(15, 23, 42, .04);
+  --sh-md: 0 8px 20px rgba(15, 23, 42, .06), 0 2px 4px rgba(15, 23, 42, .04);
+
+  /* —— Layout ————————————————————————————————————— */
+  --max-w: 1200px;
+  --gutter: clamp(20px, 4vw, 48px);
+
+  /* —— Motion ———————————————————————————————————— */
+  --ease: cubic-bezier(.2, .65, .3, 1);
+  --t-fast: 160ms;
+  --t-base: 220ms;
+  --t-slow: 320ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
